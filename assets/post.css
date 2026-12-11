@@ -5,15 +5,14 @@
 
 .reading-progress {
   position: fixed; inset-block-start: 0; inset-inline-start: 0; z-index: 100;
-  width: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold));
+  width: 0; height: 3px; background: var(--accent);
   transition: width .08s linear;
 }
 
 .article-header {
   position: sticky; inset-block-start: 0; z-index: 40;
-  background: color-mix(in oklab, var(--page) 88%, transparent);
+  background: var(--page);
   border-block-end: 1px solid var(--line);
-  backdrop-filter: blur(18px);
 }
 .article-header-inner { display: flex; align-items: center; gap: 1.2rem; min-height: 78px }
 .article-brand { display: flex; align-items: center; gap: .7rem; min-width: 0 }
@@ -79,22 +78,21 @@
 
 .article-cover {
   position: relative; margin: 0 0 clamp(1.8rem, 4vw, 2.8rem); overflow: hidden;
-  border-radius: var(--radius-lg); border: 1px solid var(--line); background: linear-gradient(145deg, #19263f, #0d1524);
-  box-shadow: var(--shadow-md);
+  border-radius: 4px; border: 1px solid var(--line); background: var(--surface);
 }
 .article-cover img { width: 100%; max-height: 620px; object-fit: cover; aspect-ratio: 16/8.6 }
 .article-cover video { display: block; width: 100%; max-height: 620px; aspect-ratio: 16/9; background: #050a12; object-fit: contain }
 .article-cover figcaption {
   position: absolute; inset-block-end: .8rem; inset-inline-start: .8rem;
   padding: .35rem .75rem; border-radius: 99px; color: #fff;
-  background: rgba(5, 11, 21, .76); font-size: .76rem; backdrop-filter: blur(8px);
+  background: var(--ink); font-size: .76rem;
 }
 .video-cover figcaption { position: static; background: none; backdrop-filter: none; color: var(--ink-soft); padding: .6rem 1rem; font-size: .8rem }
 .video-telegram-button {
   position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content;
   display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.6rem;
-  border-radius: 99px; background: var(--accent-solid); color: #fff; font-weight: 700;
-  font-size: 1rem; box-shadow: 0 6px 24px rgba(0,0,0,.3); transition: background .2s ease;
+  border-radius: 4px; background: var(--accent-solid); color: #fff; font-weight: 700;
+  font-size: 1rem; transition: background .2s ease;
 }
 .video-telegram-button:hover { background: var(--accent-deep) }
 .video-cover img { opacity: .55 }
@@ -181,11 +179,10 @@
 
 .article-telegram-cta {
   display: flex; align-items: center; gap: 1rem; margin-block-start: 1.5rem; padding: 1.2rem 1.35rem;
-  border-radius: var(--radius-lg); color: #fff;
-  background: linear-gradient(125deg, #116f9d, #0d5b81);
-  box-shadow: 0 20px 42px rgba(13, 91, 129, .24); transition: transform .2s ease;
+  border-radius: 4px; color: #fff; background: #116f9d;
+  transition: background .2s ease;
 }
-.article-telegram-cta:hover { transform: translateY(-3px) }
+.article-telegram-cta:hover { background: #0d5b81 }
 .article-telegram-cta > svg:first-child { width: 26px; height: 26px }
 .article-telegram-cta span { display: grid; line-height: 1.6 }
 .article-telegram-cta small { color: rgba(255, 255, 255, .78); font-size: .78rem }
@@ -200,14 +197,12 @@
 .related-heading > a { color: var(--accent-readable); font-weight: 700; font-size: .9rem }
 .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem }
 .related-card {
-  display: flex; flex-direction: column; overflow: hidden; border-radius: var(--radius);
-  background: var(--surface-strong); border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  transition: transform .22s ease, box-shadow .22s ease;
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 4px;
+  background: var(--surface-strong); border: 1px solid var(--line);
 }
-.related-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md) }
-.related-image { display: block; aspect-ratio: 16/9; overflow: hidden; background: linear-gradient(135deg, #1c2b48, #3d2450) }
-.related-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s ease }
-.related-card:hover .related-image img { transform: scale(1.04) }
+.related-card:hover { border-color: var(--accent) }
+.related-image { display: block; aspect-ratio: 16/9; overflow: hidden; background: var(--surface) }
+.related-image img { width: 100%; height: 100%; object-fit: cover }
 .related-content { display: grid; gap: .4rem; padding: 1rem 1.1rem 1.2rem; flex: 1 }
 .related-category { color: var(--accent-readable); font-size: .74rem; font-weight: 800 }
 .related-content strong { font-size: .95rem; line-height: 1.6 }

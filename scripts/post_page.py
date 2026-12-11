@@ -305,7 +305,7 @@ def render_page(post: dict[str, Any], posts: list[dict[str, Any]], channel: dict
     <div class="container footer-top">
       <div class="footer-brand">
         <a class="brand" href="../../">
-          <span class="brand-avatar"><img src="../../assets/favicon.svg" alt="" width="44" height="44"></span>
+          <span class="brand-avatar"><img src="{esc(avatar)}" alt="" width="44" height="44"></span>
           <span class="brand-copy"><strong>انیمه نیوز <em>فارسی</em></strong><small>اخبار انیمه و مانگا، به زبان فارسی</small></span>
         </a>
         <p>تازه‌ترین خبرهای انیمه و مانگا را اینجا بخوانید.<br>همهٔ خبرها از کانال عمومی انیمه نیوز فارسی منتشر می‌شود.</p>
