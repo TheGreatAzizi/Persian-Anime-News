@@ -25,17 +25,22 @@ from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
+from content_rules import deduplicate_posts, is_newsworthy
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA_FILE = ROOT / "data" / "posts.json"
 MEDIA_DIR = ROOT / "media"
 CHANNEL = os.environ.get("TELEGRAM_CHANNEL", "PersianAnimeNews").strip("@ ")
+SITE_URL = os.environ.get("SITE_URL", "https://thegreatazizi.github.io/Persian-Anime-News").rstrip("/")
 MAX_IMAGE_BYTES = 15 * 1024 * 1024
+MAX_VIDEO_BYTES = 20 * 1024 * 1024
 USER_AGENT = (
     "Mozilla/5.0 (compatible; PersianAnimeNewsStaticSite/1.0; "
     "+https://github.com/TheGreatAzizi/Persian-Anime-News)"
 )
-ALLOWED_IMAGE_HOSTS = ("telesco.pe", "telegram-cdn.org")
+ALLOWED_MEDIA_HOSTS = ("telesco.pe", "telegram-cdn.org")
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+VIDEO_EXTENSIONS = {".mp4", ".webm", ".mov"}
 CATEGORY_LABELS = {
     "anime": "انیمه",
     "manga": "مانگا",
@@ -44,18 +49,19 @@ CATEGORY_LABELS = {
 }
 
 
-def request(url: str, *, retries: int = 3) -> tuple[bytes, str]:
+def request(url: str, *, retries: int = 3, max_bytes: int = MAX_IMAGE_BYTES) -> tuple[bytes, str]:
     """Fetch a URL with a small retry budget and identify its content type."""
     last_error: Exception | None = None
     for attempt in range(retries):
         try:
             req = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "*/*"})
-            with urlopen(req, timeout=35) as response:  # noqa: S310 - fixed public HTTPS source
+            with urlopen(req, timeout=60) as response:  # noqa: S310 - fixed public HTTPS source
+                content_type = response.headers.get("Content-Type", "")
                 length = response.headers.get("Content-Length")
-                if length and int(length) > MAX_IMAGE_BYTES and "text/html" not in response.headers.get("Content-Type", ""):
-                    raise ValueError(f"Remote file is larger than {MAX_IMAGE_BYTES} bytes")
-                body = response.read(MAX_IMAGE_BYTES + 1)
-                if len(body) > MAX_IMAGE_BYTES and "text/html" not in response.headers.get("Content-Type", ""):
+                if length and int(length) > max_bytes and "text/html" not in content_type:
+                    raise ValueError(f"Remote file is larger than {max_bytes} bytes")
+                body = response.read(max_bytes + 1)
+                if len(body) > max_bytes and "text/html" not in content_type:
                     raise ValueError("Remote file exceeded the download limit")
                 return body, response.headers.get_content_type()
         except (HTTPError, URLError, TimeoutError, ValueError) as exc:
@@ -151,7 +157,11 @@ def make_title(text: str, post_id: int) -> str:
         return f"پست تصویری شمارهٔ {post_id}"
     title = lines[0]
     title = re.sub(r"^[🛑🔸🔹📣📢✨🔥💥❗️•\s]+", "", title).strip()
-    title = re.sub(r"\s+", " ", title)
+    # Metadata often continues on the same Telegram line as the headline.
+    title = re.split(r"\s+(?=[📆🗓ℹ️🔗])", title, maxsplit=1)[0]
+    title = re.sub(r"\s*#️⃣.*$", "", title)
+    title = re.sub(r"\s+@[\w_]+.*$", "", title)
+    title = re.sub(r"\s+", " ", title).strip()
     if len(title) > 115:
         title = title[:112].rsplit(" ", 1)[0].rstrip(" ،؛:-") + "…"
     return title or f"خبر شمارهٔ {post_id}"
@@ -256,6 +266,18 @@ def parse_post(message: Tag, channel: str) -> dict[str, Any] | None:
         if source and source not in seen_media:
             media.insert(0, {"source": source, "url": source, "kind": "video"})
 
+    video_node = bubble.select_one("video[src], video source[src]")
+    video_source = video_node.get("src", "") if video_node else ""
+    duration_node = bubble.select_one(
+        ".js-message_video_duration, .tgme_widget_message_video_duration"
+    )
+    duration = duration_node.get_text(strip=True) if duration_node else ""
+    video = {
+        "source": video_source if video_source.startswith("https://") else "",
+        "url": video_source if video_source.startswith("https://") else "",
+        "duration": duration,
+    }
+
     if not text and not media:
         return None
     title = make_title(text, post_id)
@@ -285,6 +307,7 @@ def parse_post(message: Tag, channel: str) -> dict[str, Any] | None:
         "links": links[:16],
         "media": media[:12],
         "has_video": video_player is not None,
+        "video": video,
     }
 
 
@@ -365,7 +388,7 @@ def safe_image_url(url: str) -> bool:
     parsed = urlparse(url)
     hostname = (parsed.hostname or "").casefold()
     return parsed.scheme == "https" and any(
-        hostname == host or hostname.endswith("." + host) for host in ALLOWED_IMAGE_HOSTS
+        hostname == host or hostname.endswith("." + host) for host in ALLOWED_MEDIA_HOSTS
     )
 
 
@@ -404,6 +427,35 @@ def download_image(url: str, destination_without_suffix: Path) -> str | None:
     return destination.relative_to(ROOT).as_posix()
 
 
+def download_video(url: str, destination_without_suffix: Path) -> str | None:
+    if not safe_image_url(url):
+        print(f"Warning: unexpected video host in {url}; using remote URL", file=sys.stderr)
+        return None
+    existing = next(
+        (path for path in destination_without_suffix.parent.glob(destination_without_suffix.name + ".*")
+         if path.suffix.lower() in VIDEO_EXTENSIONS and path.is_file()),
+        None,
+    )
+    if existing:
+        return existing.relative_to(ROOT).as_posix()
+    try:
+        body, content_type = request(url, max_bytes=MAX_VIDEO_BYTES)
+    except RuntimeError as exc:
+        print(f"Warning: {exc}; using remote video URL", file=sys.stderr)
+        return None
+    suffix = ".mp4" if content_type in {"video/mp4", "application/octet-stream"} else ""
+    if not suffix:
+        candidate = Path(urlparse(url).path).suffix.lower()
+        suffix = candidate if candidate in VIDEO_EXTENSIONS else ""
+    if not suffix:
+        print(f"Warning: unsupported video type {content_type} for {url}", file=sys.stderr)
+        return None
+    destination = destination_without_suffix.with_suffix(suffix)
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_bytes(body)
+    return destination.relative_to(ROOT).as_posix()
+
+
 def localize_media(posts: list[dict[str, Any]], old_posts: dict[int, dict[str, Any]]) -> None:
     for index, post in enumerate(posts, start=1):
         previous = old_posts.get(post["id"], {})
@@ -418,6 +470,34 @@ def localize_media(posts: list[dict[str, Any]], old_posts: dict[int, dict[str, A
             local = download_image(item["source"], MEDIA_DIR / f"{post['id']}-{media_index}")
             if local:
                 item["url"] = local
+
+        # Telegram often exposes a near-black 1 KB placeholder as the video
+        # thumbnail. It looks like a broken cover, so prefer the styled
+        # no-preview card instead when no usable local frame was downloaded.
+        post["media"] = [
+            item
+            for item in post.get("media", [])
+            if item.get("kind") != "video"
+            or (
+                item.get("url", "")
+                and not item["url"].startswith(("http://", "https://"))
+                and (ROOT / item["url"]).is_file()
+                and (ROOT / item["url"]).stat().st_size >= 2048
+            )
+        ]
+
+        video = post.get("video") if isinstance(post.get("video"), dict) else {}
+        if video:
+            previous_video = previous.get("video") if isinstance(previous.get("video"), dict) else {}
+            old_video_url = previous_video.get("url", "")
+            if old_video_url and not old_video_url.startswith(("http://", "https://")) and (ROOT / old_video_url).is_file():
+                video["url"] = old_video_url
+            elif video.get("source"):
+                local = download_video(video["source"], MEDIA_DIR / f"{post['id']}-video")
+                if local:
+                    video["url"] = local
+                else:
+                    video["url"] = video["source"]
         if index % 10 == 0:
             print(f"Localized media for {index}/{len(posts)} posts")
 
@@ -443,8 +523,15 @@ def prune_media(posts: list[dict[str, Any]]) -> None:
         for item in post.get("media", [])
         if item.get("url") and not item["url"].startswith(("http://", "https://"))
     }
+    referenced.update(
+        (ROOT / post["video"]["url"]).resolve()
+        for post in posts
+        if isinstance(post.get("video"), dict)
+        and post["video"].get("url")
+        and not post["video"]["url"].startswith(("http://", "https://"))
+    )
     for path in MEDIA_DIR.iterdir():
-        if path.is_file() and re.fullmatch(r"\d+-\d+\.(?:jpg|jpeg|png|webp|gif)", path.name, re.I):
+        if path.is_file() and re.fullmatch(r"\d+-(?:\d+|video)\.(?:jpg|jpeg|png|webp|gif|mp4|webm|mov)", path.name, re.I):
             if path.resolve() not in referenced:
                 path.unlink()
 
@@ -457,14 +544,15 @@ def write_feed(data: dict[str, Any]) -> None:
     rss = Element("rss", version="2.0")
     channel = SubElement(rss, "channel")
     SubElement(channel, "title").text = channel_info["name"]
-    SubElement(channel, "link").text = channel_info["url"]
+    SubElement(channel, "link").text = SITE_URL + "/"
     SubElement(channel, "description").text = channel_info.get("description", "اخبار انیمه و مانگا")
     SubElement(channel, "language").text = "fa"
     for post in data["posts"][:50]:
         item = SubElement(channel, "item")
+        article_url = f"{SITE_URL}/news/{int(post['id'])}/"
         SubElement(item, "title").text = post["title"]
-        SubElement(item, "link").text = post["url"]
-        SubElement(item, "guid", isPermaLink="true").text = post["url"]
+        SubElement(item, "link").text = article_url
+        SubElement(item, "guid", isPermaLink="true").text = article_url
         SubElement(item, "description").text = post["summary"]
         try:
             published = datetime.fromisoformat(post["published_at"].replace("Z", "+00:00"))
@@ -502,7 +590,12 @@ def main() -> int:
     merged = deepcopy(old_posts)
     for post in fresh_posts:
         merged[post["id"]] = post
-    posts = sorted(merged.values(), key=lambda item: (item.get("published_at", ""), item["id"]), reverse=True)[:args.max_posts]
+    ordered = sorted(merged.values(), key=lambda item: (item.get("published_at", ""), item["id"]), reverse=True)
+    newsworthy = [post for post in ordered if is_newsworthy(post)]
+    posts = deduplicate_posts(newsworthy)[:args.max_posts]
+    removed = len(ordered) - len(posts)
+    if removed:
+        print(f"Filtered {removed} non-news or duplicate post(s) from the archive")
 
     if not args.no_media:
         localize_media(posts, old_posts)

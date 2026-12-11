@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://thegreatazizi.github.io/Persian-Anime-News/sitemap.xml

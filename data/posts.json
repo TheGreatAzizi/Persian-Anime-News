@@ -7,8 +7,8 @@
     "subscribers": "8.19K",
     "avatar": "assets/channel-avatar.jpg"
   },
-  "generated_at": "2026-12-11T01:08:35+00:00",
-  "post_count": 48,
+  "generated_at": "2026-12-11T02:47:56+00:00",
+  "post_count": 45,
   "posts": [
     {
       "id": 7167,
@@ -17,7 +17,7 @@
       "summary": "بر اساس گزارشی از رسانه کره‌ای Seoul Webtoon Insight (SWI)، شرکت JQ Comics تأیید کرده که یک استودیوی مطرح ژاپنی برای ساخت اقتباس انیمه‌ای این اثر انتخاب شده است. 🎨 استودیو انیمیشن: انتخاب شده، اما نام آن هنوز اعلام نشده است.…",
       "text": "🛑 مانهوا The Greatest Estate Developer قرار است به انیمه تبدیل شود!\n\nبر اساس گزارشی از رسانه کره‌ای Seoul Webtoon Insight (SWI)، شرکت JQ Comics تأیید کرده که یک استودیوی مطرح ژاپنی برای ساخت اقتباس انیمه‌ای این اثر انتخاب شده است.\n\n🎨 استودیو انیمیشن: انتخاب شده، اما نام آن هنوز اعلام نشده است. همچنین برخلاف شایعات، A-1 Pictures سازنده این انیمه نخواهد بود.\n\n🎬 کارگردان: انتخاب شده، اما نام او نیز فعلاً محرمانه باقی مانده است.\n\n📅 تاریخ پخش: هنوز مشخص نشده است.\n\n🔗 منبع اصلی: Seoul Webtoon Insight (SWI) – گزارش اصلی در حال حاضر حذف شده است . گزارش بازنشرشده خبر.\n\n⏳ برای تأیید نهایی جزئیات و انتشار اطلاعات بیشتر، باید منتظر اعلام رسمی سازندگان و معرفی استودیو و کارگردان پروژه باشیم.",
       "published_at": "2026-12-10T16:37:47+00:00",
-      "views": 577,
+      "views": 590,
       "reactions": 9,
       "category": "manga",
       "category_label": "مانگا",
@@ -44,7 +44,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7166,
@@ -53,7 +58,7 @@
       "summary": "این مجموعه انیمه‌ای قرار است در سال ۲۰۲۸ منتشر شود. خلاصه داستان: در دوران حمله مغول‌ها به ژاپن، گروهی از جنگجویان درگیر نبردهایی با موجودات و نیروهای ماورایی می‌شوند. داستان با الهام از افسانه‌های دنیای Ghost of Tsushima…",
       "text": "🛑 تریلر جدید انیمه سریالی Ghost of Tsushima: Legends منتشر شد.\n\nاین مجموعه انیمه‌ای قرار است در سال ۲۰۲۸ منتشر شود.\n\n📖 خلاصه داستان: در دوران حمله مغول‌ها به ژاپن، گروهی از جنگجویان درگیر نبردهایی با موجودات و نیروهای ماورایی می‌شوند. داستان با الهام از افسانه‌های دنیای Ghost of Tsushima، روایت تازه‌ای از اسطوره «Ghost» را به تصویر می‌کشد.\n\n🔸این انیمه اقتباسی از بخش چندنفره و افسانه‌ای بازی Ghost of Tsushima با نام Legends است و داستان مستقلی در همان جهان روایت می‌کند؛ بنابراین اقتباس مستقیم داستان جین ساکای نیست.\n\n🎨 استودیو انیمیشن: Kamikaze Douga\n\nℹ️ animetv_jp",
       "published_at": "2026-12-10T16:14:43+00:00",
-      "views": 104,
+      "views": 107,
       "reactions": 2,
       "category": "trailer",
       "category_label": "تریلر",
@@ -68,14 +73,13 @@
           "url": "https://x.com/animetv_jp/status/2130358835495768332?a=m4j52QBKhHHnBYz53-U&s=19"
         }
       ],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/bg_4lhQq3Dt_g1_fFhVDgMMHngG5kluNYcpExJyggIJtoKZPqxq2KrhS8p72TvdkNQqB_It7yjvr42AvB_1_XG6zlsbtwgkdUuz_RLTxSSUO1-6xZpbKfBmoAwVbf5Rvy9iURSCLG6Hi4EM3A6egzdJIy0o-W_tEGn0aU0oe2MVDjQE3R17gabQnbjGHq5V18LFZGnNJ7Xl9OKClpVKCTIjbPVeWtwO15Mg9JoZk3s8-ElVaadTHahXFRbmghw-AQqUmerfG4z5KZ3GErCmYn_xucImtafPzWvarl3LylynVyMtmH5cxEmrKDgmTMkSVyyy2C2cUHYIyrEkQBJNt8A",
-          "url": "media/7166-0.jpg",
-          "kind": "video"
-        }
-      ],
-      "has_video": true
+      "media": [],
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/ec22ddc453.mp4?token=TXqkqS-oaVs98W8V3X490B-4KRjY3ZvCGlKTwV0IfVvgpblN-sUuQu1NonnMhRirMcz48Y1AtRlPy420ULVIg6p9nc5Qg9h_WZaU1k9A3jWofIAG7B5c1qO5jjMgH3LoV5_krfyHt9ClREiXLmByh8iSUScfhw6tlLtmu-LhGBP8jqZpm2TY-1hqtlRs9RuDNjM3JzRH_O1rbaUaoibKsRNb--e6SfmIKPIr51iRm_V14R5ULmJoagvwNaJVgQPiiagDALZO1StUM5SDyVt9AfZbX59hO2uiF_M6rkVuy0n63IHhzrcU3xv4lKIWxd32Fig352kUbrynCkxjR2i2FQ",
+        "url": "media/7166-video.mp4",
+        "duration": "1:16"
+      }
     },
     {
       "id": 7165,
@@ -84,7 +88,7 @@
       "summary": "فصل دوم این انیمه در تاریخ ۹ ژانویه پخش خود را آغاز خواهد کرد. 🎨 استودیو انیمیشن: Tezuka Productions",
       "text": "🛑تریلر جدید فصل دوم انیمه The Fable منتشر شد.\n\nفصل دوم این انیمه در تاریخ ۹ ژانویه پخش خود را آغاز خواهد کرد.\n\n🎨 استودیو انیمیشن: Tezuka Productions\n\nℹ️myanimelist",
       "published_at": "2026-12-10T16:14:14+00:00",
-      "views": 99,
+      "views": 101,
       "reactions": 3,
       "category": "trailer",
       "category_label": "تریلر",
@@ -106,7 +110,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/ad3bc4da80.mp4?token=nt3jVD236mXjePP0igux4JGw_gW72T1o8MtKxZO-OEbDMxoTl8ReNBEzjxXH652Gf6hFWvrwXCZg0oDYGtkQDIqgEooEbfXb--em809C_RebS_mbx2LO_m2l1vyRgdBNkTDqhZye9Il3h0LeIpSSoBh5rPlPspIifxqqI1JfEETZveb6NEd8E3Luo0Ym3aoXgtj63o8IVaQv_l1Hp5sn5Iz9TYhfdVs2YR_qZxCiWXAl3pn8fKpVZTjEqoPLCmG3gU3zZuARM6q1RSxL1Vsq-qTfb6BvdokRz_lUJMXHYiCqW6ZKDhJisT8Wkz1U6oBsbhNNIlvXiYTH0RJyZjSv4A",
+        "url": "media/7165-video.mp4",
+        "duration": "1:29"
+      }
     },
     {
       "id": 7164,
@@ -115,7 +124,7 @@
       "summary": "نیمه دوم این انیمه اقتباسی از لایت‌ناول Satsuki Nakamura، با عنوان آرک «نخستین سفر سلطنتی» (The First Royal Outing) در تاریخ ۱۰ ژانویه ۲۰۲۷ پخش خود را آغاز خواهد کرد. 📅 تاریخ پخش: ۱۰ ژانویه ۲۰۲۷ 🎨 استودیو انیمیشن: Doga Kobo",
       "text": "🛑 تریلر جدید نیمه دوم انیمه Though I Am an Inept Villainess منتشر شد!\n\nنیمه دوم این انیمه اقتباسی از لایت‌ناول Satsuki Nakamura، با عنوان آرک «نخستین سفر سلطنتی» (The First Royal Outing) در تاریخ ۱۰ ژانویه ۲۰۲۷ پخش خود را آغاز خواهد کرد.\n\n📅 تاریخ پخش: ۱۰ ژانویه ۲۰۲۷\n🎨 استودیو انیمیشن: Doga Kobo\n🎬 کارگردان: Mitsue Yamazaki\n\nℹ️TOHOanimation",
       "published_at": "2026-12-10T16:13:57+00:00",
-      "views": 89,
+      "views": 90,
       "reactions": 3,
       "category": "trailer",
       "category_label": "تریلر",
@@ -137,7 +146,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/bd57b674d6.mp4?token=q892fQD-qKRi_U2umYvNPOOrnax-zJD5ap4-jvegbCbfF2P2hfEUNLT71NvG7_sNHTJ3eCAB9rxwnHoxO5TSKoRnuLfFqIsA3pBKei6QCMgtGNJTONJY54LHOwTNqaP72AgVCM9984GutZ13O8tfqXcGT10taSSQveUEd5HUPEJ1OJca3OyJ2MHMcawZVtcqsN-zIWQnNXJ_0EdSSTK2jplK0goRp_Np1eJAphtExDIFLHm-DtK0aDFTdB8r6zcFOnq11gIF1SOpYOOPUr2QAoKbHuq0YfQAiBF7ZYsXPNug0qGLqevRupaXEG9AW3d6VRWTwezzcfl6BL1muRfnUA",
+        "url": "media/7164-video.mp4",
+        "duration": "1:26"
+      }
     },
     {
       "id": 7163,
@@ -146,7 +160,7 @@
       "summary": "اولین تیزر فیلم جدید پوکمون با عنوان Pokémon: Wild Card منتشر شد. این فیلم برای اکران در تابستان ۲۰۲۷ در ژاپن برنامه‌ریزی شده است. 🎨 استودیو سازنده: CloverWorks",
       "text": "🛑 فیلم انیمه‌ای جدید Pokémon: Wild Card معرفی شد!\n\nاولین تیزر فیلم جدید پوکمون با عنوان Pokémon: Wild Card منتشر شد.\n\nاین فیلم برای اکران در تابستان ۲۰۲۷ در ژاپن برنامه‌ریزی شده است.\n\n🎨 استودیو سازنده: CloverWorks\n\nℹ️animetv_jp",
       "published_at": "2026-12-10T16:13:42+00:00",
-      "views": 84,
+      "views": 85,
       "reactions": 2,
       "category": "trailer",
       "category_label": "تریلر",
@@ -168,7 +182,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/d429ededdd.mp4?token=AnBmOn0cJBS76PscYeYxFtPW2XzwLDbIpiDJ68kfUX3tQZS0tmNOw2VfC11rXCksqsiWxEgfkHHMB-gIaxdQVwg0Ni4lc93hMwClBzrVvNxZWWDsREl0uAKPjDvquh0oCZy3ralFqqjaHw4j4veMc-QQcLDRFTT4fUuJtG_8vrvfQYQkn8Q5foR5MHbEQR_BsGtHVxgQ_4RA4x02RKmk6kOo-aH6n0EWXl2YC8zgN0J835X_dWD-1uPEzozCzNuPD-D9KMxBhfktLyaN6_ns7tuhiKzaTES5GGlUYpD5bLt1KLT0fcjObPBZGxH7X_hg7wTUIC4aN_rOvec5kyC98A",
+        "url": "media/7163-video.mp4",
+        "duration": "0:30"
+      }
     },
     {
       "id": 7162,
@@ -194,7 +213,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7161,
@@ -225,7 +249,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "1:47"
+      }
     },
     {
       "id": 7160,
@@ -251,7 +280,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7159,
@@ -282,7 +316,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7158,
@@ -313,7 +352,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "0:35"
+      }
     },
     {
       "id": 7157,
@@ -344,7 +388,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "1:46"
+      }
     },
     {
       "id": 7156,
@@ -371,7 +420,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7155,
@@ -397,7 +451,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7154,
@@ -421,14 +480,13 @@
           "url": "https://x.com/MangaMoguraRE/status/2129659698123002046?a=_8KgS_Ozdyl841bHhBg&s=19"
         }
       ],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/wA08Xyf3lDVPK8evYZC7XkuQ0uQAUh-guO4slNLdmxixpET1xa4yElfDxNljXCXGJifvqJRsSuofmpBZOVwWHYPYOPMfcHLUOc2uIl8gV28zVeDNgRCgjICzrIAWpMT3_8EitTWf03ugO32sU2vR3f1oOGo-Ic_Hnrywyvq-sNVpskJZEw4H45ANrwLJpzZlOGZYV9LQ8P-a30cGAAGro1xjG-9M457mi0to8PutiEbfJRj1kwvLLHsflnDpCNY7F3cAPxABJ5l7BJ1EYFW4N4UiQzb8QfrTA5GFKB4_TcsJJtauEToz7xq7fmJR4jESF4kS0euysCDmLh9qowVRfg",
-          "url": "media/7154-0.jpg",
-          "kind": "video"
-        }
-      ],
-      "has_video": true
+      "media": [],
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "0:52"
+      }
     },
     {
       "id": 7150,
@@ -469,7 +527,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7149,
@@ -500,50 +563,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
-    },
-    {
-      "id": 7148,
-      "url": "https://t.me/PersianAnimeNews/7148",
-      "title": "فقط من یه 4 روز قبل بود",
-      "summary": "برای مشاهدهٔ متن کامل و رسانهٔ این خبر، جزئیات پست را باز کنید.",
-      "text": "فقط من یه 4 روز قبل بود",
-      "published_at": "2026-12-04T20:54:38+00:00",
-      "views": 354,
-      "reactions": 13,
-      "category": "anime",
-      "category_label": "انیمه",
-      "tags": [],
-      "links": [],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/EE5Lp550PSN9pw7dX2sUzYroh0-jHRI1qXRvWfEngkqO7bYWa9mOVsaO9FnMkTQ0rOnOwYhbLGOsVSqaIttvQgCwQcxSCMJHwYQk35kKJ5pq9ahMwAcvu2TpqYemjAwHZgyk1jffMLTBWL7C3U9-xFV7LdOu93EBqTquJS7Mej3vwNgqJUr93p-A-5CYrVjocAgd0r_uP8JZHLksIuvQH48pEFWQm3mP-wugKUwJTy8AQnYH0xTGJ2Bts9rQEuehFlirifgbzPyfC49Py-us1ySPVDhlcZsegwbuP_kZ71uga4wdJI1_JjSOGAWNT8uBBSXnTdiFbOkG3eSJcxqw5Q",
-          "url": "media/7148-0.jpg",
-          "kind": "video"
-        }
-      ],
-      "has_video": true
-    },
-    {
-      "id": 7147,
-      "url": "https://t.me/PersianAnimeNews/7147",
-      "title": "امروز ۵ دسامبر، تولد Lelouch Lamperouge از انیمه Code Geass است! 🎂🎉 💐 تولدت مبارک Lelouch! ♟️ #️⃣ #Birthday…",
-      "summary": "برای مشاهدهٔ متن کامل و رسانهٔ این خبر، جزئیات پست را باز کنید.",
-      "text": "🛑 امروز ۵ دسامبر، تولد Lelouch Lamperouge از انیمه Code Geass است! 🎂🎉 💐 تولدت مبارک Lelouch! ♟️ #️⃣ #Birthday #anime #تولد #AnimeChBh 📰 @PersianAnimeNews",
-      "published_at": "2026-12-04T20:54:09+00:00",
-      "views": 338,
-      "reactions": 7,
-      "category": "voice",
-      "category_label": "صداپیشگان",
-      "tags": [
-        "Birthday",
-        "anime",
-        "تولد",
-        "AnimeChBh"
-      ],
-      "links": [],
-      "media": [],
-      "has_video": false
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/6e0a97e0dc.mp4?token=spmH_VWiDEhO-v-f6pwor0XM2fxaV6B5U30sQAtPTldwkzCvnU70PH4zGZKPRtDy-QZbCynn4zHhVKzV-ctoKDBJ7Ej-8qitTlZrGVbkkRcsRh2nY_t_GOKqzh3I5qMSiBeqVcoPmVUbbQrsyQZf5DWYm5DG2o2XLihRjBiNiDLQhoS5Hm38hkmzjR0jroo4XYGa5Momp7BjX9suGlCLDC5ju-KqmDpZ_hz6hdbfkAT1i3TfrV3EJgBMiJBTo_bcegFi2s5jCjn38ZGAoSxUto3FJfBGRH9of2mxuuIKU3vnetKykJPmFlOc98rY5p9_ncn2atAD1AcxWne1GL0VUb3i522wi1fvWx9Si-iF4_TB7nucTGm2qKalexD3b5ypMLHMadDPo1qj0QPiUnCYsPndR9D8LXyz2Xl0fkkPtQkePMcHtOsmFWgU1IpsI28AKlQTdxW03VG9KFZDIL-BTO-jjSWKx9wRNV2Vji2s41oYeaqSAuhXcdcvYta87EgC76qqP4bvwB6NKPnZabTNWyO9gr74A_2GasaYzFegQtYfqGetigUaV6hyv351Jt_0CTTqtvqtzi0VjbrT65ozriABYfwc6e19lj8gk0x6MeMLdbf-KRAkJf_uJlaSET1YVOwQfO_1b7miaMGlsIi1_iz8YbD1DxX8n9rm5k_0cjk",
+        "url": "media/7149-video.mp4",
+        "duration": "1:30"
+      }
     },
     {
       "id": 7146,
@@ -570,7 +595,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7145,
@@ -579,7 +609,7 @@
       "summary": "تولد ۴۶ سالگی Shizuka Ito امیدوارم همیشه موفق باشن.👌",
       "text": "🛑 امروز ۵ دسامبر ، تولد یکی از ویس اکتور های خوش صدامون هست. 🎉❤️\n🔸 تولد ۴۶ سالگی Shizuka Ito\n🔹 امیدوارم همیشه موفق باشن.👌",
       "published_at": "2026-12-04T20:35:07+00:00",
-      "views": 352,
+      "views": 353,
       "reactions": 8,
       "category": "voice",
       "category_label": "صداپیشگان",
@@ -596,7 +626,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7141,
@@ -605,7 +640,7 @@
       "summary": "تولد Saki Miyashita تولد ۶۵ سالگی Chafurin تولد ۳۹ سالگی Miho Arakawa تولد ۵۴ سالگی Yuko Miyamura امیدوارم همیشه موفق باشن.👌",
       "text": "🛑 امروز ۴ دسامبر ، تولد چهار تا از ویس اکتور های خوش صدامون هست. 🎉❤️\n🔸 تولد Saki Miyashita\n🔸 تولد ۶۵ سالگی Chafurin\n🔸 تولد ۳۹ سالگی Miho Arakawa\n🔸 تولد ۵۴ سالگی Yuko Miyamura\n🔹 امیدوارم همیشه موفق باشن.👌",
       "published_at": "2026-12-03T20:33:01+00:00",
-      "views": 365,
+      "views": 366,
       "reactions": 14,
       "category": "voice",
       "category_label": "صداپیشگان",
@@ -637,7 +672,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7140,
@@ -646,7 +686,7 @@
       "summary": "زمان انتشار: سال ۲۰۲۷ 🎥 تهیه‌کننده: Aniplex 📢 پروژه‌ای با عنوان Jump+ Shorts Anime Film شامل اقتباس از سه مانگای کوتاه خواهد بود: 1. Evershifting Girlfriends 2. Kiss Shitai Otoko 3. KING",
       "text": "🛑 سه مانگای تک‌قسمتی (One-shot) از خالقان آثار محبوب Takopi's Original Sin و Bocchi the Rock! قرار است در قالب یک فیلم انیمه‌ای اقتباس شوند! 🎬🔥\n\n📆 زمان انتشار: سال ۲۰۲۷\n🎥 تهیه‌کننده: Aniplex\n\n📢 پروژه‌ای با عنوان Jump+ Shorts Anime Film شامل اقتباس از سه مانگای کوتاه خواهد بود:\n\n1. Evershifting Girlfriends\n2. Kiss Shitai Otoko\n3. KING\n\nℹ️ Manga Mogura Re",
       "published_at": "2026-12-03T18:14:35+00:00",
-      "views": 330,
+      "views": 331,
       "reactions": 5,
       "category": "manga",
       "category_label": "مانگا",
@@ -668,7 +708,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/f78826fb8a.mp4?token=bJVUYyQDX0hdXQ0Vpj0ATrN0FLTb4jzZ9qp4daXgcm_c5HEPIiQEIFcHZErlO3KTHn1Iz1VOqJVva9Sh2C6BndTjrSzZLRMZKNAa0j-sOp25Waw3sz0nLao1TCUpc6oGJxnxubPLS0dkBliWPsLeA0R3kPHW0nnpIcccfFZxyls0uTnF4rFjHVtxRXced66o8JHXoiMYqfKpPSfyQChHWuIvaHVZLA-nfAs6mpwAOzai5BARLGR6tna60JVtxOSv4915tb7VBOqzTso4AtGuWemY8WKYVO712LRgncz-mybRQwYtY9AvtNaOVGM19z9-I1-aPQwmvtTL1HXqunAcUA",
+        "url": "media/7140-video.mp4",
+        "duration": "0:15"
+      }
     },
     {
       "id": 7138,
@@ -699,7 +744,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7137,
@@ -730,7 +780,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "1:26"
+      }
     },
     {
       "id": 7136,
@@ -761,7 +816,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7135,
@@ -787,7 +847,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7134,
@@ -811,14 +876,13 @@
           "url": "https://x.com/MangaMoguraRE/status/2127782988842770859?s=19"
         }
       ],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/pSczTDFNVN6uXyvVNiGYcGwfhul9l1kYtOBqZL0R-97YxvimLpjaWCLkOYcC98rOqBDwHpi8U82dIC7KNGyxJxpgpTTMFs0LA4lRzKGkEFwrR_nWd1i5ipugURFvzcobTzO_fpjoCmqWLTfWSgPQFEZz9qNQhw_q8lXSUL_ZkGC9P0hxAMN3rLY1je0C-rhz4o2d7zVJ1M87wllabIYtT9DxlOpkzXRDWCU17vXUfHsJH2r30xP6tGg6a4KNkAEpolJy-h3Y-UVWTDvxWzgMTZiFjIHIVHHSZTnQ4ZEG0QHl3iVGTZ9fce3IEkQ7cn1FOepgzVzgfbcaIkUtxSwB0w",
-          "url": "media/7134-0.jpg",
-          "kind": "video"
-        }
-      ],
-      "has_video": true
+      "media": [],
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/b6e2f6b44e.mp4?token=YAyqR75ezY5hA3XFDILpm-I2qiXxh7n0QurvcYrbf9Kz-sBSHw9f-ehENjoql_j8QFK6ntOgclbmJwRyU1bEIwcJlSOWDhMSjOkGUIRjcbOWgBu-bIatFKVp4omda0_1acsqmd2Yb88jI8ynKJOVUEaDPCKF0ApHxsEyUFfT0Ec1DduOup5-aQPIw21WMqSS3MZ-_bl9nOEZAp6XNOD27gN5hI9XL5kc3ziXw4uF7APJIKE5qd1tiEFoDhLI49zzcc0KsjRAi-Udme14UVw9OOl8swQCU8RA3RLUrLZn3WRNtuiUicA5moDXIMIQje78uuAA-xdxRcSGgqceBsH8VhnewVXk0b03ua7djl_-wCnSpJWUXlSPzaj9xrrDQOtbcqR9v7TBiMmpGdYZ1BxAENJu2IXZDRpQvLioLnEymtFhlGyX3R8H6zXIhOUwtaCx9JwSIVsEXlzBzmO1kEIOoRrCS_vILyLLlDzxWcy56PXht9IXLJGcxu77LSswoWE08hf1qVQbXW3htKSH3ia0Q4Ab6PRagvdevgYeRjiqJsV0qrm0atgHndOIbnLYxXTTwcWhcagT42_VM56DMKXjsdTFXW-0aHgf8siPYT_LJM-6B2gYS7IGCYWvecEdM8aXKlyl8IHmzUiBJdDhSwFg-hWeUfX6soPyVZel30qQWUs",
+        "url": "media/7134-video.mp4",
+        "duration": "1:54"
+      }
     },
     {
       "id": 7133,
@@ -845,7 +909,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7132,
@@ -876,7 +945,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7131,
@@ -900,14 +974,13 @@
           "url": "https://x.com/opm_anime/status/2127700892870943113?a=R-aEUQBoV2RwsObJxFU&s=19"
         }
       ],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/cA4FGXdUHVPv8LGnB7KPOX2ArNdQtY8QORnm4izDERu9bDNJiwsquyXHXzpHGuscSs7anR-_cqDvWfYckbDe_657rCMZK7oWTeia8HblntsGfBsjYuYOVP_vwKYWnK1fFBs9W0xfYxa_-10uGqQzwYFWpUHcPWI2dCBnh8wzxXOz8OPRDTB1zHklvYxc4WmiO-vEaJ7UeDTL3-_-yA4oUCiKhDiQITHMCjZJIS3huN3_vNXQS1ZSjAJKdOaaENP1MLTEjpyXZSy960buhPsi8vrsQuyUigW36wx51k96Imgkax75tRAsr-cbELaIoTFjMjrvh_DvyzM9LdfMa1b-ew",
-          "url": "media/7131-0.jpg",
-          "kind": "video"
-        }
-      ],
-      "has_video": true
+      "media": [],
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/a70dee04e6.mp4?token=EoRrld7DiRjhg15vUtzHS36qaYDgRDQ3e9jgsZOM-ZJANxTyUaCi-laaJzYO-R295MPLGEW8NON3VK8sDX0p9lJTM94qr0V6zzeNYl0yUKSuNNDXijAvx3PUthf5QOuIUh0ElXTMJWMhUBJX0pRXAbfY66scocpU41bGFmhAdsbyD-df0dmpWg8BW4BD0wzFxZEvg17K1He0TWY6QbjWo7xfzn7cHBeuNR2B5fKBA4jD3taG2lckF12PsHo9nQ0rieSBNFTbQgTyrCwk6_cQQ00pAgEZ-35Itux36Hs1q42GFSFTNICsx7RNFI4aFK4PWcqf-5_iQ-d0Ev1Tp67o35PV6lDokv4DX3uQNan-M1KFOOS72BBfsKnG3N71jVToy7G1JJWAs7y5whUDpSRFSl9ffrW0KgBCWIg7fCqEFWXlnWRffpLJkVajFOZyRiN5SoWfndcSLGC5RLgsccLUblRETomN_KGmiYwblNAe3TnfVIpekpKunTMxHcYCEkv4Sclp9KiMD5owDwOjXEGjjgdJJZSpoqil_njmlFMleuvcL-to-s-VTem5iqW_9dOR5rHAdKfQksUmOoMCT3Z6DAAb8_oukKDBwAKj2Kqdul_XsEgPwjKp11RNGJhvolFUKm_9_47dVaG0yyQBLJrnYwjJ6rh94qPkYuqmZglzdrM",
+        "url": "media/7131-video.mp4",
+        "duration": "1:36"
+      }
     },
     {
       "id": 7126,
@@ -953,7 +1026,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7125,
@@ -984,7 +1062,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/84d24ebc17.mp4?token=QQnPUZhJ4g5-8O6hCFwB23Kfc9bV-h1qFEspRB-QZI5ichfrtpYOvtjgdWcRSp0j6pBLuSklNGi-80ArTjumLTubwBTQpOu5j6OhIbqCG-sF3814j5bFyzisUSE1z1eVcouE7mGKkgL-K28nA8Gj0KzQDl1P8rWWt8mIOrBjLf-_1SufS3l--aXj4ms22IDYbA0_BOsCpezCnSXZmEZZger4rmrWk0fpgbBiULQfX5gCnR9WFASaUegLIq9FhaHiIcdjskbUSqY6V-Kd552DvehYtkrb6FkT7EVlft4LL1IZQo4Q_EMS9LTbQuCtHKTrInk6vtEmLkrL0w_5zGGGUIi-rc8JTn60jg3WQw8tSra5FJxajnlRbgTcvWPed9A7hoA88mFEYCu96vjiXAEZIAWkQueE-1qfgrnZIiKZoOLSGAUdxqESUh_wv6CWr27chfsCsgVoKSxYSAmHOwd9qM7iqlPdgl1WkxUyV4FV1b61Q8iTvryYmw13wykAZmAL84M8Ol7JirvcyAAKeOKp5D_ZEhqwoY_cuXrmIQkPFgzhCGz6UMwuTUnj_s4PDZe4dZ6NOvNp-dJRftmQqnzb8PDbBsTnn49KDphInnbCV3xZTrl6vLoFMz2QYxq3AZWfks8FtguR1kxPhFOt7Z_JSDXnBAlnUdZaDVx7DBCB7MQ",
+        "url": "media/7125-video.mp4",
+        "duration": "1:02"
+      }
     },
     {
       "id": 7124,
@@ -1015,7 +1098,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7122,
@@ -1039,14 +1127,13 @@
           "url": "https://x.com/07th_official/status/2126986366311616909?a=OkM5sAHHXPUbFPdPDT8&s=19"
         }
       ],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/tuOU4X7P-lDXXqd-r17WKfWtWUNv1bAlSYAHxcFY-02IN_f7wYwNMM3yci4zzwfYmmX-fL36CrmvG4IdvwkXX16TF9SiYfO4q-PxXMM3F7eu4mRCVFl-PLbho1IOTzwQfnK1mUy6sDxKv6sfIfRaRjvubTL1iR9SgA6ACfSC4KAMfyKXj8CMWOOlkR7tl5ILGP8Axl4bcSY3Lx_Xelefc14bEArcfIMd9DbrQ0Ml5vTsEmnmNminziavPu4cepF6Sr-21zZBouP46lMmLwja7TjJk9HYu211So92UqWSb6JqiG0KLj_hFFn_bCQBp-nXTVbAATmuW7QY5f26ZCMEeQ",
-          "url": "media/7122-0.jpg",
-          "kind": "video"
-        }
-      ],
-      "has_video": true
+      "media": [],
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "0:12"
+      }
     },
     {
       "id": 7121,
@@ -1072,7 +1159,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7120,
@@ -1107,7 +1199,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "1:43"
+      }
     },
     {
       "id": 7119,
@@ -1138,7 +1235,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7118,
@@ -1169,7 +1271,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7117,
@@ -1200,12 +1307,17 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7116,
       "url": "https://t.me/PersianAnimeNews/7116",
-      "title": "تاریخ اکران فیلم سینمایی انیمه \"The Eminence in Shadow: Lost Echoes\" رسماً برای ماه می ۲۰۲۷ اعلام شد! 🎉 📆 زمان…",
+      "title": "تاریخ اکران فیلم سینمایی انیمه \"The Eminence in Shadow: Lost Echoes\" رسماً برای ماه می ۲۰۲۷ اعلام شد! 🎉",
       "summary": "برای مشاهدهٔ متن کامل و رسانهٔ این خبر، جزئیات پست را باز کنید.",
       "text": "🛑 تاریخ اکران فیلم سینمایی انیمه \"The Eminence in Shadow: Lost Echoes\" رسماً برای ماه می ۲۰۲۷ اعلام شد! 🎉 📆 زمان اکران: می ۲۰۲۷ ℹ️ Manga Mogura Re #️⃣ #anime #Animenews #انیمه 📰 @PersianAnimeNews",
       "published_at": "2026-11-28T09:14:35+00:00",
@@ -1219,19 +1331,18 @@
         "انیمه"
       ],
       "links": [],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/M__MF7d-djCLDU8UTDNdPxL1kk-NOabE3eq-XTIW5OiB-8hPdyl-NQpUAN_cUoDyKkMfQXRftkL6zkE_VcWB5Xg4IZKmkBTpf9joTqmyG72O3hiWNXkUuLiMLfGtsTkyEPn0yVcPbU6MO8vTaOPeR7yZaiZW9LJcc0Xtl-_4VFDlDuy_i3FiGDebjNQLBfG1SJKktMOJVCiFVM_qVeau4HhMyrV02d-VRQrSANvgVJIdePo2UeYna_XmnD-NP0RP38Fe5A3f-RUZ0ScCJBHnUaOZvltre8RzmSsNMbuoNAhRpGQz_62AeDqZBFehqSYt5Ar97KHC42_tS7AwM6NNcQ",
-          "url": "media/7116-0.jpg",
-          "kind": "video"
-        }
-      ],
-      "has_video": true
+      "media": [],
+      "has_video": true,
+      "video": {
+        "source": "https://cdn4.telesco.pe/file/7abf19409a.mp4?token=QGj7AtSbXM86laeU0jClnO01zuIn3jnwtrJKmuQNBBNecS_72cy_Gjx8wYdi3ITuzsQl089FgYWtQbEc_PlnmE8gwV_DzIMZJSEhf7sjmIJa6hwnSboF_3nb1GgFcsASl6Xq-Qw7-p4wf8kBw_kWusnsJetRUh1nv7MuCEF6Px8sDhiwCYjKI_NiXDilhHx8BZHRPkSwiIWHzAGINVAhrIvE-ILq7_8jR-bnqkG-4flRC6EuvLzUQeFE8hN4YJziPwp02211-NgKtAavqu787QBHGA_IjVjL7mRl_XL2h07QjKnujwfVg1HhBKWzowghWh6JhHivdq8k2xuC1k_R-A8RsZ9JGjVw959xIp9vW2jyISbZnkNGVfanNMdK4kHCi9HXy6FcWxlmlxLqfMjK-WcGkoVYLoifbMHW8JlZBZwLISbGBJX_v3NcQyLkC35HZ8rPFS6-hhqT9m-YnoT5cmYC2GZGf3v3VBk1qCRZBq7I1RH8jG980hekDaSWgwvDehs2y17hVJdFm4wZvn_VSJ3buSqFLfaA3QkASRn5hIUrEUzwxO36xRy29zYfZQzeKvh5ppAbXwr6edWBQDVb6p5MJBPWoullVTiCv37Xwvz9xAJ86DLx1t4oG6wXqrNyaFpxyNk_iRHawlpi9h6EJj3qbbm2tjxoG5CCMH7w9Mo",
+        "url": "media/7116-video.mp4",
+        "duration": "1:47"
+      }
     },
     {
       "id": 7115,
       "url": "https://t.me/PersianAnimeNews/7115",
-      "title": "اطلاعات جدیدی از انیمه سینمایی \"THE EMINENCE IN SHADOW: Lost Echoes\" تا ۲ روز دیگر منتشر خواهد شد! 🎉 📆 زمان…",
+      "title": "اطلاعات جدیدی از انیمه سینمایی \"THE EMINENCE IN SHADOW: Lost Echoes\" تا ۲ روز دیگر منتشر خواهد شد! 🎉",
       "summary": "برای مشاهدهٔ متن کامل و رسانهٔ این خبر، جزئیات پست را باز کنید.",
       "text": "🛑 اطلاعات جدیدی از انیمه سینمایی \"THE EMINENCE IN SHADOW: Lost Echoes\" تا ۲ روز دیگر منتشر خواهد شد! 🎉 📆 زمان اکران فیلم: سال ۲۰۲۷ ℹ️ animeupdates #️⃣ #anime #Animenews #انیمه 📰 @PersianAnimeNews",
       "published_at": "2026-11-28T09:11:29+00:00",
@@ -1252,7 +1363,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7114,
@@ -1278,7 +1394,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7113,
@@ -1309,7 +1430,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "0:53"
+      }
     },
     {
       "id": 7112,
@@ -1345,7 +1471,12 @@
           "kind": "video"
         }
       ],
-      "has_video": true
+      "has_video": true,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": "0:32"
+      }
     },
     {
       "id": 7111,
@@ -1377,7 +1508,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7110,
@@ -1403,38 +1539,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
-    },
-    {
-      "id": 7109,
-      "url": "https://t.me/PersianAnimeNews/7109",
-      "title": "اطلاعات جدیدی از انیمه سینمایی \"THE EMINENCE IN SHADOW: Lost Echoes\" تا ۲ روز دیگر منتشر خواهد شد! 🎉",
-      "summary": "زمان اکران فیلم: سال ۲۰۲۷",
-      "text": "🛑 اطلاعات جدیدی از انیمه سینمایی \"THE EMINENCE IN SHADOW: Lost Echoes\" تا ۲ روز دیگر منتشر خواهد شد! 🎉\n📆 زمان اکران فیلم: سال ۲۰۲۷\nℹ️ animeupdates",
-      "published_at": "2026-11-26T06:24:16+00:00",
-      "views": 385,
-      "reactions": 12,
-      "category": "anime",
-      "category_label": "انیمه",
-      "tags": [
-        "anime",
-        "Animenews",
-        "انیمه"
-      ],
-      "links": [
-        {
-          "title": "animeupdates",
-          "url": "https://x.com/animeupdates/status/2125729997973286984?a=DuCKjRpNL6nVE6ckVbQ&s=19"
-        }
-      ],
-      "media": [
-        {
-          "source": "https://cdn4.telesco.pe/file/qrYS0nwXaH-uBYAP77musrVNssOoxl6vrgiSR-bvJAp4a7gJVascbx3xTmQepcWTDWW6BOur4mvLDt09ZiewCjLrzkz4GTlC2K-IgWcw_3bZ7lKBPRmqiMegG7E3xI-LACc2jga_HwQuyQv0xIh3v50HRXRBd6DW3HjsbLb-LimJ7_rETdnGzHVCUEyMU7b1FJZ9xBrVfE6MlQbxxBweJljcU3sWHSTDnwFuSF_gEB3NcbCOE_ZVw3K1kwe62GGqP6cx296gU6SFeemXFvc7SzpbyJYJmOczgWHu-whciwPp63kt_uwThvNnOC-PyPnSfzqH5sL_LdoxmG_Sji_hWg.jpg",
-          "url": "media/7109-0.jpg",
-          "kind": "image"
-        }
-      ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     },
     {
       "id": 7105,
@@ -1475,7 +1585,12 @@
           "kind": "image"
         }
       ],
-      "has_video": false
+      "has_video": false,
+      "video": {
+        "source": "",
+        "url": "",
+        "duration": ""
+      }
     }
   ]
 }

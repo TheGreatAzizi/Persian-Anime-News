@@ -1,6 +1,5 @@
 "use strict";
 
-const CHANNEL_URL = "https://t.me/PersianAnimeNews";
 const PAGE_SIZE = 7;
 const numberFormatter = new Intl.NumberFormat("fa-IR");
 const dateFormatter = new Intl.DateTimeFormat("fa-IR", {
@@ -26,7 +25,6 @@ const state = {
   sort: "latest",
   savedOnly: false,
   visible: PAGE_SIZE,
-  currentPost: null,
   bookmarks: loadBookmarks(),
 };
 
@@ -45,10 +43,12 @@ const elements = {
   activeFilterText: document.querySelector("#active-filter-text"),
   savedButton: document.querySelector("#saved-button"),
   savedCount: document.querySelector("#saved-count"),
-  dialog: document.querySelector("#post-dialog"),
-  dialogContent: document.querySelector("#dialog-content"),
   toast: document.querySelector("#toast"),
 };
+
+function postHref(post) {
+  return `news/${encodeURIComponent(String(post.id))}/`;
+}
 
 function loadBookmarks() {
   try {
@@ -154,14 +154,14 @@ function makeImage(item, alt, options = {}) {
 
 function mediaButton(post, eager = false) {
   const wrapper = node("div", `card-media${post.has_video ? " video" : ""}`);
-  const opener = node("button", "media-open");
-  opener.type = "button";
-  opener.setAttribute("aria-label", `مشاهدهٔ خبر: ${post.title}`);
-  opener.addEventListener("click", () => openPost(post.id));
+  const opener = node("a", "media-open");
+  opener.href = postHref(post);
+  const hiddenLabel = node("span", "sr-only", `خواندن خبر: ${post.title}`);
+  opener.append(hiddenLabel);
 
   const media = postMedia(post);
   if (media.length) {
-    const image = makeImage(media[0], `تصویر خبر: ${post.title}`, { eager, referrerPolicy: true });
+    const image = makeImage(media[0], "", { eager, referrerPolicy: true });
     image.addEventListener("error", () => {
       image.remove();
       wrapper.classList.add("no-preview");
@@ -197,11 +197,10 @@ function createCard(post, featured = false, eager = false) {
 
   const body = node("div", "card-body");
   const heading = node("h3");
-  const titleButton = node("button", "card-title-button", post.title);
-  titleButton.type = "button";
-  titleButton.dir = "auto";
-  titleButton.addEventListener("click", () => openPost(post.id));
-  heading.append(titleButton);
+  const titleLink = node("a", "card-title-link", post.title);
+  titleLink.href = postHref(post);
+  titleLink.dir = "auto";
+  heading.append(titleLink);
   body.append(heading);
 
   if (post.summary) body.append(node("p", "card-summary", post.summary));
@@ -228,10 +227,8 @@ function createCard(post, featured = false, eager = false) {
     reactions.prepend(icon("heart"));
     meta.append(reactions);
   }
-  const open = withIcon("button", "card-open", "ادامه", "arrow-left");
-  open.type = "button";
-  open.setAttribute("aria-label", `ادامه — متن کامل خبر ${post.title}`);
-  open.addEventListener("click", () => openPost(post.id));
+  const open = withIcon("a", "card-open", "ادامه", "arrow-left");
+  open.href = postHref(post);
   meta.append(open);
   body.append(meta);
   card.append(body);
@@ -302,7 +299,7 @@ function renderHero() {
   document.querySelector("#hero-news-title").textContent = post.title;
   document.querySelector("#hero-category").textContent = post.category_label;
   const visual = document.querySelector("#hero-visual");
-  visual.onclick = () => openPost(post.id);
+  visual.href = postHref(post);
   const media = postMedia(post);
   if (media.length) {
     const image = document.querySelector("#hero-image");
@@ -320,13 +317,12 @@ function renderHero() {
 
 function renderNewsline() {
   const container = document.querySelector("#newsline-items");
-  const buttons = state.posts.slice(0, 3).map((post) => {
-    const button = node("button", "", post.title);
-    button.type = "button";
-    button.addEventListener("click", () => openPost(post.id));
-    return button;
+  const links = state.posts.slice(0, 3).map((post) => {
+    const link = node("a", "", post.title);
+    link.href = postHref(post);
+    return link;
   });
-  container.replaceChildren(...buttons);
+  container.replaceChildren(...links);
   document.querySelector("#last-update").textContent = state.generatedAt
     ? `به‌روزرسانی: ${formatDate(state.generatedAt, true)}`
     : "به‌روزرسانی خودکار";
@@ -337,20 +333,19 @@ function renderPopular() {
   const popular = [...state.posts].sort((a, b) => b.views - a.views).slice(0, 5);
   const items = popular.map((post, index) => {
     const item = node("li", "popular-item");
-    const button = node("button", "popular-button");
-    button.type = "button";
-    button.addEventListener("click", () => openPost(post.id));
-    button.append(node("span", "pop-rank", formatNumber(index + 1)));
+    const link = node("a", "popular-button");
+    link.href = postHref(post);
+    link.append(node("span", "pop-rank", formatNumber(index + 1)));
     const media = postMedia(post);
     if (media.length) {
       const image = makeImage(media[0], "", { className: "pop-thumb", referrerPolicy: true });
       image.addEventListener("error", () => image.remove(), { once: true });
-      button.append(image);
+      link.append(image);
     }
     const copy = node("span", "pop-copy");
     copy.append(node("strong", "", post.title), node("small", "", `${formatNumber(post.views)} بازدید`));
-    button.append(copy);
-    item.append(button);
+    link.append(copy);
+    item.append(link);
     return item;
   });
   list.replaceChildren(...items);
@@ -438,7 +433,6 @@ function searchForTag(tag) {
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-pressed", String(active));
   });
-  if (elements.dialog.open) closeDialog();
   renderAll();
   document.querySelector("#news").scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -449,167 +443,7 @@ function toggleBookmark(id) {
   else state.bookmarks.add(id);
   saveBookmarks();
   showToast(wasSaved ? "خبر از نشان‌شده‌ها حذف شد" : "خبر برای مطالعهٔ بعدی نشان شد");
-  if (state.currentPost?.id === id && elements.dialog.open) openPost(id, false);
   renderAll();
-}
-
-function setDialogMeta(post) {
-  const meta = node("div", "dialog-meta");
-  const date = node("span", "", formatDate(post.published_at, true));
-  date.prepend(icon("calendar"));
-  const views = node("span", "", `${formatNumber(post.views)} بازدید در تلگرام`);
-  views.prepend(icon("eye"));
-  meta.append(date, views);
-  if (post.reactions > 0) {
-    const reactions = node("span", "", `${formatNumber(post.reactions)} واکنش`);
-    reactions.prepend(icon("heart"));
-    meta.append(reactions);
-  }
-  return meta;
-}
-
-function openPost(id, updateHash = true) {
-  const post = state.posts.find((item) => item.id === Number(id));
-  if (!post) return;
-  state.currentPost = post;
-  const fragment = document.createDocumentFragment();
-  const media = postMedia(post);
-
-  if (media.length) {
-    const hero = node("div", "dialog-hero");
-    const image = makeImage(media[0], `تصویر خبر: ${post.title}`, { eager: true, referrerPolicy: true });
-    image.addEventListener("error", () => hero.remove(), { once: true });
-    hero.append(image);
-    fragment.append(hero);
-  }
-
-  const body = node("article", "dialog-body");
-  body.append(node("span", "dialog-category", post.category_label));
-  const title = node("h2", "", post.title);
-  title.id = "dialog-title";
-  title.dir = "auto";
-  body.append(title, setDialogMeta(post));
-
-  const text = node("div", "dialog-text");
-  const paragraphs = String(post.text || post.summary || "").split(/\n\s*\n/).filter((part) => part.trim());
-  paragraphs.forEach((paragraph) => {
-    const line = node("p", "", paragraph.trim());
-    line.dir = "auto";
-    text.append(line);
-  });
-  body.append(text);
-
-  if (media.length > 1) {
-    const gallery = node("div", "dialog-gallery");
-    media.slice(1).forEach((item, index) => {
-      const link = node("a", "dialog-gallery-item");
-      link.href = safeUrl(item.url);
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.setAttribute("aria-label", `نمایش اندازهٔ کامل تصویر ${index + 2}`);
-      link.append(makeImage(item, `تصویر ${index + 2} خبر`, { referrerPolicy: true }));
-      gallery.append(link);
-    });
-    body.append(gallery);
-  }
-
-  if (post.links?.length) {
-    const sources = node("div", "dialog-links");
-    sources.append(node("strong", "", "لینک‌های مربوط به خبر"));
-    post.links.forEach((item) => {
-      const href = safeUrl(item.url);
-      if (!href) return;
-      const link = withIcon("a", "", item.title || href, "external");
-      link.href = href;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.dir = "auto";
-      sources.append(link);
-    });
-    body.append(sources);
-  }
-
-  if (post.tags?.length) {
-    const tags = node("div", "dialog-tags");
-    post.tags.forEach((tag) => {
-      const button = node("button", "card-tag", `#${tag}`);
-      button.type = "button";
-      button.addEventListener("click", () => searchForTag(`#${tag}`));
-      tags.append(button);
-    });
-    body.append(tags);
-  }
-
-  const actions = node("div", "dialog-actions");
-  const original = withIcon("a", "is-primary", post.has_video ? "تماشا در تلگرام" : "پست اصلی در تلگرام", post.has_video ? "play" : "send");
-  original.href = safeUrl(post.url) || CHANNEL_URL;
-  original.target = "_blank";
-  original.rel = "noopener noreferrer";
-  const share = withIcon("button", "", "اشتراک‌گذاری", "share");
-  share.type = "button";
-  share.addEventListener("click", () => sharePost(post));
-  const copy = withIcon("button", "", "کپی لینک", "copy");
-  copy.type = "button";
-  copy.addEventListener("click", () => copyPostLink(post));
-  const save = withIcon("button", state.bookmarks.has(post.id) ? "is-saved" : "", state.bookmarks.has(post.id) ? "نشان شده" : "نشان‌کردن", "bookmark");
-  save.type = "button";
-  save.addEventListener("click", () => toggleBookmark(post.id));
-  actions.append(original, share, copy, save);
-  body.append(actions);
-  fragment.append(body);
-
-  elements.dialogContent.replaceChildren(fragment);
-  if (!elements.dialog.open) elements.dialog.showModal();
-  document.body.classList.add("dialog-open");
-  if (updateHash) history.replaceState(null, "", `${location.pathname}${location.search}#post-${post.id}`);
-}
-
-function closeDialog() {
-  if (elements.dialog.open) elements.dialog.close();
-  document.body.classList.remove("dialog-open");
-  state.currentPost = null;
-  if (location.hash.startsWith("#post-")) history.replaceState(null, "", `${location.pathname}${location.search}`);
-}
-
-function postShareUrl(post) {
-  return `${location.origin}${location.pathname}${location.search}#post-${post.id}`;
-}
-
-async function copyText(text) {
-  try {
-    if (navigator.clipboard && window.isSecureContext) {
-      await navigator.clipboard.writeText(text);
-    } else {
-      const input = node("textarea");
-      input.value = text;
-      input.style.position = "fixed";
-      input.style.opacity = "0";
-      document.body.append(input);
-      input.select();
-      const copied = document.execCommand("copy");
-      input.remove();
-      if (!copied) throw new Error("Copy failed");
-    }
-    showToast("لینک خبر کپی شد");
-  } catch (_) {
-    showToast("کپی خودکار ممکن نبود؛ لینک پست تلگرام را باز کنید");
-  }
-}
-
-function copyPostLink(post) {
-  copyText(postShareUrl(post));
-}
-
-async function sharePost(post) {
-  if (!navigator.share) {
-    copyPostLink(post);
-    return;
-  }
-  try {
-    await navigator.share({ title: post.title, text: post.summary, url: postShareUrl(post) });
-  } catch (error) {
-    if (error.name !== "AbortError") copyPostLink(post);
-  }
 }
 
 let toastTimer;
@@ -633,6 +467,7 @@ async function loadNews() {
     state.channel = data.channel || {};
     state.generatedAt = data.generated_at || "";
     applyChannelInfo();
+    applyUrlState();
     renderHero();
     renderNewsline();
     renderAll();
@@ -649,9 +484,32 @@ async function loadNews() {
   }
 }
 
+function applyUrlState() {
+  const params = new URLSearchParams(location.search);
+  const query = params.get("q");
+  const category = params.get("category");
+  if (query) {
+    state.query = query;
+    elements.search.value = query;
+  }
+  if (category) {
+    const target = document.querySelector(`[data-category="${category}"]`);
+    if (target) {
+      state.category = category;
+      document.querySelectorAll("[data-category]").forEach((button) => {
+        const active = button === target;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+  }
+}
+
 function openInitialHash() {
   const match = location.hash.match(/^#post-(\d+)$/);
-  if (match) openPost(Number(match[1]), false);
+  if (!match) return;
+  const post = state.posts.find((item) => item.id === Number(match[1]));
+  if (post) location.replace(postHref(post));
 }
 
 function showPopular() {
@@ -701,15 +559,6 @@ function bindEvents() {
   document.querySelector("#retry-button").addEventListener("click", loadNews);
   document.querySelector("#popular-nav").addEventListener("click", showPopular);
   document.querySelector("#footer-popular").addEventListener("click", showPopular);
-  document.querySelector("#dialog-close").addEventListener("click", closeDialog);
-  elements.dialog.addEventListener("cancel", (event) => {
-    event.preventDefault();
-    closeDialog();
-  });
-  elements.dialog.addEventListener("click", (event) => {
-    if (event.target === elements.dialog) closeDialog();
-  });
-  elements.dialog.addEventListener("close", () => document.body.classList.remove("dialog-open"));
 
   document.querySelector("#theme-button").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -720,15 +569,16 @@ function bindEvents() {
 
   document.addEventListener("keydown", (event) => {
     const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName) || document.activeElement?.isContentEditable;
-    if (event.key === "/" && !typing && !elements.dialog.open) {
+    if (event.key === "/" && !typing) {
       event.preventDefault();
       elements.search.focus();
     }
   });
   window.addEventListener("hashchange", () => {
     const match = location.hash.match(/^#post-(\d+)$/);
-    if (match) openPost(Number(match[1]), false);
-    else if (elements.dialog.open) closeDialog();
+    if (!match) return;
+    const post = state.posts.find((item) => item.id === Number(match[1]));
+    if (post) location.replace(postHref(post));
   });
   window.addEventListener("scroll", () => {
     document.querySelector(".site-header").classList.toggle("is-scrolled", window.scrollY > 12);

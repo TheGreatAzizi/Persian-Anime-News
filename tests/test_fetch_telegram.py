@@ -25,6 +25,11 @@ SAMPLE_HTML = """
 <div class="js-widget_message" data-post="PersianAnimeNews/120">
   <div class="tgme_widget_message_bubble">
     <a class="tgme_widget_message_photo_wrap" style="width:800px;background-image:url('https://cdn4.telesco.pe/file/news.jpg')"></a>
+    <div class="tgme_widget_message_video_player">
+      <i class="tgme_widget_message_video_thumb js-message_video_thumb" style="background-image:url('https://cdn4.telesco.pe/file/trailer-thumb.jpg')"></i>
+      <video src="https://cdn4.telesco.pe/file/trailer.mp4"></video>
+      <span class="js-message_video_duration">1:30</span>
+    </div>
     <div class="tgme_widget_message_text" dir="auto">
       <i class="emoji"><b>🛑</b></i> تریلر فصل دوم انیمه <b>نمونه</b> منتشر شد!<br/>
       📆 زمان پخش: زمستان<br/><blockquote>داستان تازه‌ای آغاز می‌شود.</blockquote><br/>
@@ -64,7 +69,15 @@ class TelegramParserTests(unittest.TestCase):
         self.assertEqual(post["category"], "trailer")
         self.assertEqual(post["tags"], ["anime", "trailer"])
         self.assertEqual(post["links"], [{"title": "منبع خبر", "url": "https://example.com/source"}])
-        self.assertEqual(post["media"][0]["source"], "https://cdn4.telesco.pe/file/news.jpg")
+        self.assertEqual(post["media"][0], {
+            "source": "https://cdn4.telesco.pe/file/trailer-thumb.jpg",
+            "url": "https://cdn4.telesco.pe/file/trailer-thumb.jpg",
+            "kind": "video",
+        })
+        self.assertEqual(post["media"][1]["source"], "https://cdn4.telesco.pe/file/news.jpg")
+        self.assertTrue(post["has_video"])
+        self.assertEqual(post["video"]["source"], "https://cdn4.telesco.pe/file/trailer.mp4")
+        self.assertEqual(post["video"]["duration"], "1:30")
         self.assertNotIn("@PersianAnimeNews", post["text"])
         self.assertNotIn("#anime", post["text"])
         self.assertEqual(post["links"][0]["url"], "https://example.com/source")
