@@ -108,15 +108,15 @@
 .article-layout { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: clamp(1.5rem, 3vw, 2.6rem); align-items: start }
 .share-rail {
   position: sticky; inset-block-start: 104px; display: grid; justify-items: center; gap: .65rem;
-  padding: 1rem .55rem; border-radius: 99px; background: var(--surface-strong);
-  border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  padding: 1rem .55rem; border-radius: 4px; background: var(--surface-strong);
+  border: 1px solid var(--line);
 }
 .share-rail > span { color: var(--ink-soft); font-size: .68rem; font-weight: 700; writing-mode: vertical-rl }
 .share-rail button, .share-rail a {
-  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 99px;
-  border: 1px solid var(--line); background: var(--surface); transition: all .2s ease;
+  width: 40px; height: 40px; display: grid; place-items: center; border-radius: 4px;
+  border: 1px solid var(--line); background: var(--surface); transition: background .2s ease, color .2s ease;
 }
-.share-rail button:hover, .share-rail a:hover { color: #fff; background: var(--accent-solid); border-color: var(--accent-solid); transform: translateY(-2px) }
+.share-rail button:hover, .share-rail a:hover { color: #fff; background: var(--accent-solid); border-color: var(--accent-solid) }
 .share-rail svg { width: 17px; height: 17px }
 
 .article-main { min-width: 0 }
@@ -128,14 +128,14 @@
 .article-gallery { margin-block-start: 2.2rem; padding-block-start: 1.8rem; border-block-start: 1px solid var(--line) }
 .article-gallery h2, .article-sources h2 { font-size: 1.2rem; margin-block-end: 1rem }
 .article-gallery > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .8rem }
-.article-gallery a { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line) }
+.article-gallery a { border-radius: 4px; overflow: hidden; border: 1px solid var(--line) }
 .article-gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform .3s ease }
 .article-gallery a:hover img { transform: scale(1.04) }
 
 .article-sources {
   margin-block-start: 2rem; padding: 1.2rem 1.3rem; display: grid; gap: .6rem;
-  border-radius: var(--radius); border: 1px solid var(--line);
-  background: color-mix(in oklab, var(--surface-strong) 82%, transparent);
+  border-radius: 4px; border: 1px solid var(--line);
+  background: var(--surface-strong);
 }
 .article-sources h2 { margin: 0 0 .3rem }
 .article-sources a {

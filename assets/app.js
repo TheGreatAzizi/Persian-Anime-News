@@ -381,7 +381,7 @@ function applyChannelInfo() {
     document.querySelectorAll(".channel-profile strong").forEach((item) => { item.textContent = channel.name; });
   }
   if (channel.avatar && safeUrl(channel.avatar)) {
-    ["#header-avatar", "#about-avatar"].forEach((selector) => {
+    ["#header-avatar", "#about-avatar", "#footer-avatar"].forEach((selector) => {
       const image = document.querySelector(selector);
       image.src = safeUrl(channel.avatar);
       image.referrerPolicy = "no-referrer";

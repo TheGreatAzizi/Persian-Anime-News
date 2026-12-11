@@ -152,15 +152,17 @@ html[data-theme="dark"] .theme-moon { display: block }
 /* ---------- Hero ---------- */
 .hero {
   position: relative; display: grid; grid-template-columns: 1fr;
-  align-items: center; gap: 2rem; padding: clamp(2.2rem, 4vw, 3.2rem) 0 2.4rem;
+  align-items: stretch; gap: clamp(1.4rem, 3vw, 2.2rem); padding: clamp(1.8rem, 3vw, 2.6rem) 0 2.2rem;
 }
+.hero-copy { max-inline-size: 48rem }
+.hero-visual { max-inline-size: none; margin-inline: 0 }
 .eyebrow {
   display: inline-flex; align-items: center; gap: .6rem; padding: .35rem .9rem;
   border-radius: 99px; border: 1px solid var(--line); background: var(--surface);
   color: var(--ink-soft); font-size: .86rem; font-weight: 600;
 }
 .eyebrow span { width: 8px; height: 8px; border-radius: 99px; background: var(--accent) }
-.hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin: .8rem 0; }
+.hero h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin: .8rem 0; max-inline-size: 22ch }
 .hero h1 span { color: var(--accent) }
 .hero-copy p { color: var(--ink-soft); font-size: 1.08rem; max-width: 34rem }
 .hero-actions { display: flex; align-items: center; gap: 1.2rem; flex-wrap: wrap; margin-block-start: 1.7rem }
