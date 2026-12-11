@@ -87,7 +87,7 @@ class ContentFilterTests(unittest.TestCase):
 
 
 class ArticlePageTests(unittest.TestCase):
-    def test_article_has_canonical_metadata_and_local_video(self) -> None:
+    def test_article_has_canonical_metadata_and_telegram_video_button(self) -> None:
         post = make_post(
             7166,
             "تریلر جدید انیمه نمونه منتشر شد.",
@@ -100,8 +100,9 @@ class ArticlePageTests(unittest.TestCase):
         self.assertIn('rel="canonical" href="https://example.com/site/news/7166/"', html)
         self.assertIn('property="og:type" content="article"', html)
         self.assertIn('"@type":"NewsArticle"', html)
-        self.assertIn('<video controls', html)
-        self.assertIn('src="../../media/1-video.mp4"', html)
+        self.assertIn("video-telegram-button", html)
+        self.assertIn("تماشای ویدیو در تلگرام", html)
+        self.assertNotIn("<video controls", html)
         self.assertIn('href="https://example.com/source"', html)
         self.assertIn('data-post-id="7166"', html)
 

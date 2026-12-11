@@ -89,7 +89,15 @@
   padding: .35rem .75rem; border-radius: 99px; color: #fff;
   background: rgba(5, 11, 21, .76); font-size: .76rem; backdrop-filter: blur(8px);
 }
-.video-cover figcaption { inset-block-end: auto; inset-block-start: .8rem }
+.video-cover figcaption { position: static; background: none; backdrop-filter: none; color: var(--ink-soft); padding: .6rem 1rem; font-size: .8rem }
+.video-telegram-button {
+  position: absolute; inset: 0; margin: auto; width: fit-content; height: fit-content;
+  display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.6rem;
+  border-radius: 99px; background: var(--accent-solid); color: #fff; font-weight: 700;
+  font-size: 1rem; box-shadow: 0 6px 24px rgba(0,0,0,.3); transition: background .2s ease;
+}
+.video-telegram-button:hover { background: var(--accent-deep) }
+.video-cover img { opacity: .55 }
 .article-cover.no-cover {
   min-height: 280px; display: grid; place-items: center; align-content: center; gap: .8rem;
   color: rgba(255, 255, 255, .68); text-align: center; padding: 2rem;

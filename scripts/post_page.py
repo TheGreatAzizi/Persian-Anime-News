@@ -94,15 +94,15 @@ def render_page(post: dict[str, Any], posts: list[dict[str, Any]], channel: dict
 
     cover_html = ""
     if video.get("url"):
-        local_video = relative_media(video["url"])
-        poster = f' poster="{esc(relative_media(image_value))}"' if image_value else ""
+        poster_img = f'<img src="{esc(relative_media(image_value))}" alt="پیش‌نمایش ویدیو: {esc(title)}" width="1200" height="675" fetchpriority="high">' if image_value else ""
         cover_html = f"""
         <figure class="article-cover video-cover">
-          <video controls preload="metadata" playsinline{poster}>
-            <source src="{esc(local_video)}" type="video/mp4">
-            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند. <a href="{esc(post.get('url'))}">تماشا در تلگرام</a>
-          </video>
-          <figcaption>تریلر منتشرشده در کانال انیمه نیوز فارسی</figcaption>
+          {poster_img}
+          <a class="video-telegram-button" href="{esc(post.get('url'))}" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            تماشای ویدیو در تلگرام
+          </a>
+          <figcaption>ویدیو در مخزن ذخیره نمی‌شود؛ برای تماشا به پست تلگرام بروید.</figcaption>
         </figure>"""
     elif image:
         cover_html = f"""
@@ -301,7 +301,21 @@ def render_page(post: dict[str, Any], posts: list[dict[str, Any]], channel: dict
     </div>
   </main>
 
-  <footer class="article-footer"><div class="container"><p>© <span id="current-year"></span> {esc(channel_name)} · <a href="../../">بازگشت به صفحهٔ اصلی</a></p><a href="{esc(channel_url)}" target="_blank" rel="noopener noreferrer">عضویت در کانال تلگرام</a></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../../">
+          <span class="brand-avatar"><img src="../../assets/favicon.svg" alt="" width="44" height="44"></span>
+          <span class="brand-copy"><strong>انیمه نیوز <em>فارسی</em></strong><small>اخبار انیمه و مانگا، به زبان فارسی</small></span>
+        </a>
+        <p>تازه‌ترین خبرهای انیمه و مانگا را اینجا بخوانید.<br>همهٔ خبرها از کانال عمومی انیمه نیوز فارسی منتشر می‌شود.</p>
+      </div>
+      <div class="footer-links"><h3>بخش‌ها</h3><a href="../../#news">آخرین اخبار</a><a href="../../#popular">پربازدیدترین‌ها</a><a href="../../feed.xml" target="_blank" rel="noopener">خوراک RSS</a></div>
+      <div class="footer-links"><h3>همراه شوید</h3><a href="https://t.me/PersianAnimeNews" target="_blank" rel="noopener noreferrer">کانال تلگرام</a><a href="https://www.youtube.com/@AziziWC" target="_blank" rel="noopener noreferrer">یوتیوب Azizi’s Warm Corner</a></div>
+      <a class="footer-telegram" href="https://t.me/PersianAnimeNews" target="_blank" rel="noopener noreferrer"><span>خبر بعدی را زودتر بخوانید<strong>عضویت در تلگرام</strong></span></a>
+    </div>
+    <div class="container footer-bottom"><p>© <span id="current-year"></span> انیمه نیوز فارسی؛ حقوق محتوا برای صاحبان اصلی آن محفوظ است.</p><span>برای انیمه‌بازهای فارسی‌زبان</span></div>
+  </footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../../assets/post.js" defer></script>
 </body>

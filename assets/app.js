@@ -558,7 +558,7 @@ function bindEvents() {
   document.querySelector("#empty-clear").addEventListener("click", resetFilters);
   document.querySelector("#retry-button").addEventListener("click", loadNews);
   document.querySelector("#popular-nav").addEventListener("click", showPopular);
-  document.querySelector("#footer-popular").addEventListener("click", showPopular);
+  document.querySelector("#footer-popular")?.addEventListener("click", showPopular);
 
   document.querySelector("#theme-button").addEventListener("click", () => {
     const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

@@ -427,7 +427,7 @@ def download_image(url: str, destination_without_suffix: Path) -> str | None:
     return destination.relative_to(ROOT).as_posix()
 
 
-def download_video(url: str, destination_without_suffix: Path) -> str | None:
+def _unused_download_video(url: str, destination_without_suffix: Path) -> str | None:
     if not safe_image_url(url):
         print(f"Warning: unexpected video host in {url}; using remote URL", file=sys.stderr)
         return None
@@ -486,18 +486,11 @@ def localize_media(posts: list[dict[str, Any]], old_posts: dict[int, dict[str, A
             )
         ]
 
+        # Videos are never stored in the repo (copyright). The post page shows
+        # a thumbnail with a "watch on Telegram" button instead.
         video = post.get("video") if isinstance(post.get("video"), dict) else {}
         if video:
-            previous_video = previous.get("video") if isinstance(previous.get("video"), dict) else {}
-            old_video_url = previous_video.get("url", "")
-            if old_video_url and not old_video_url.startswith(("http://", "https://")) and (ROOT / old_video_url).is_file():
-                video["url"] = old_video_url
-            elif video.get("source"):
-                local = download_video(video["source"], MEDIA_DIR / f"{post['id']}-video")
-                if local:
-                    video["url"] = local
-                else:
-                    video["url"] = video["source"]
+            video["url"] = video.get("source", "")
         if index % 10 == 0:
             print(f"Localized media for {index}/{len(posts)} posts")
 
