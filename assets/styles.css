@@ -176,7 +176,7 @@ html[data-theme="dark"] .theme-moon { display: block }
 .hero-source i { width: 8px; height: 8px; border-radius: 99px; background: var(--accent) }
 
 .hero-visual {
-  position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 4px;
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px;
   overflow: hidden; text-align: start; background: var(--surface);
   display: grid; align-content: end; color: inherit;
 }
