@@ -1,0 +1,19 @@
+{
+  "name": "انیمه نیوز فارسی",
+  "short_name": "انیمه نیوز",
+  "description": "تازه‌ترین اخبار انیمه و مانگا به زبان فارسی",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7f7fb",
+  "theme_color": "#ef5b47",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

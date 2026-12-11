@@ -1,0 +1,92 @@
+name: Update Telegram news and publish site
+
+on:
+  schedule:
+    # GitHub may delay scheduled jobs by a few minutes during busy periods.
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "Telegram pages to read (about 20 posts per page)"
+        required: false
+        default: "3"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+      - "media/**"
+      - "feed.xml"
+      - "assets/channel-avatar.*"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: telegram-news-pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Fetch and validate news
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install scraper dependency
+        run: pip install -r requirements.txt
+
+      - name: Test Telegram parser
+        run: python -m unittest discover -s tests -v
+
+      - name: Fetch latest public posts and images
+        env:
+          TELEGRAM_CHANNEL: PersianAnimeNews
+        run: python scripts/fetch_telegram.py --pages "${{ github.event.inputs.pages || '3' }}"
+
+      - name: Persist the news archive
+        # On a protected branch this can fail safely; this run still publishes
+        # the freshly generated archive to Pages.
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/posts.json media feed.xml
+          if compgen -G "assets/channel-avatar.*" > /dev/null; then
+            git add assets/channel-avatar.*
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update Telegram news [skip ci]"
+            git push
+          fi
+
+      - name: Prepare static site
+        run: python scripts/build_site.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: update
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
