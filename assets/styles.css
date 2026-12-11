@@ -360,21 +360,21 @@ html[data-theme="dark"] .theme-moon { display: block }
 html[data-theme="dark"] .tag-cloud { background: color-mix(in oklab, var(--night) 7%, transparent) }
 .tag-cloud button:hover { color: var(--accent-readable); border-color: color-mix(in oklab, var(--accent) 45%, transparent) }
 .channel-card {
-  position: relative; overflow: hidden; color: var(--ink); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 4px;
+  position: relative; overflow: hidden; color: var(--ink); background: none;
+  border: 0; border-block-start: 2px solid var(--ink); border-radius: 0; padding: 0;
 }
 .channel-card-pattern { display: none }
-.channel-profile { position: relative; display: flex; align-items: center; gap: .85rem; margin-block-end: 1rem }
-.channel-profile img { border-radius: 4px; object-fit: cover; background: var(--page); padding: 2px }
+.channel-profile { position: relative; display: flex; align-items: center; gap: .75rem; margin-block: .9rem .6rem }
+.channel-profile img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; background: var(--page); border: 1px solid var(--line) }
 .channel-profile span { display: grid }
-.channel-profile strong { font-size: 1.04rem }
-.channel-profile bdi { color: var(--ink-soft); font-size: .86rem; direction: ltr }
-.channel-card p { color: var(--ink-soft); font-size: .92rem; position: relative }
-.channel-meta { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: 1.1rem; color: var(--ink-soft); font-size: .85rem }
-.channel-meta span { display: inline-flex; align-items: center; gap: .4rem }
+.channel-profile strong { font-size: 1rem }
+.channel-profile bdi { color: var(--ink-soft); font-size: .84rem; direction: ltr }
+.channel-card p { color: var(--ink-soft); font-size: .9rem; line-height: 1.8; position: relative }
+.channel-meta { display: flex; flex-wrap: wrap; gap: .8rem 1rem; margin-block: .9rem; color: var(--ink-soft); font-size: .82rem }
+.channel-meta span { display: inline-flex; align-items: center; gap: .35rem }
 .channel-card a {
-  position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: .6rem 1.1rem;
-  border-radius: 4px; background: var(--accent-solid); color: #fff; font-weight: 700;
+  position: relative; display: inline-flex; align-items: center; gap: .45rem; padding: .55rem 1rem;
+  border-radius: 4px; background: var(--accent-solid); color: #fff; font-weight: 700; font-size: .9rem;
 }
 
 /* ---------- Footer ---------- */

@@ -28,6 +28,7 @@ ADMIN_PATTERNS = (
     re.compile(r"^(?:فقط من|فقط من یه|من یه|فکر کنم|به نظر من|یادم رفت|یادت نره)\b", re.I),
     re.compile(r"^(?:ادمین|مدیر)(?:ها|ان| کانال)?\b", re.I),
     re.compile(r"^(?:پست|پیام)\s*(?:ثابت|ادمین|ویژه)\b", re.I),
+    re.compile(r"\bpinned (?:a |an |the )?(?:photo|video|message|post|file|poll|audio|document|sticker|gif)\b", re.I),
     re.compile(r"(?:تبلیغات|رپورتاژ|اسپانسر|رفرندوم|کد تخفیف|قرعه.?کشی|جایزه)", re.I),
     re.compile(r"(?:لینک|آیدی)\s*(?:کانال|گروه|تبلیغ)", re.I),
     re.compile(r"(?:نظر|کامنت|پیشنهاد|انتقاد)(?:تون|تان| خود)?\s*(?:رو|را)?\s*(?:بدید|بنویسید|بفرستید|بگید)", re.I),
